@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape from Creepy Pete</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="title-card">
+                <h1>🚨 ESCAPE FROM</h1>
+                <h1 class="title-pete">CREEPY PETE</h1>
+                <div class="pete-preview">
+                    <div class="pete-character large">
+                        <div class="pete-head">
+                            <div class="pete-hair"></div>
+                            <div class="pete-face">
+                                <div class="pete-glasses">
+                                    <div class="lens left"></div>
+                                    <div class="bridge"></div>
+                                    <div class="lens right"></div>
+                                </div>
+                                <div class="pete-mouth creepy"></div>
+                            </div>
+                        </div>
+                        <div class="pete-body">
+                            <div class="pete-backpack"></div>
+                            <div class="pete-arm left"></div>
+                            <div class="pete-arm right"></div>
+                            <div class="pete-legs">
+                                <div class="pete-leg left"></div>
+                                <div class="pete-leg right"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="subtitle">He's watching. He's waiting. He's coming for you...</p>
+                <p class="instructions-brief">Use <strong>WASD</strong> or <strong>Arrow Keys</strong> to move.<br>Reach the 🟢 <strong>SAFE ZONE</strong> to escape!</p>
+                <button id="start-btn" class="btn-primary">START GAME</button>
+                <button id="how-to-btn" class="btn-secondary">HOW TO PLAY</button>
+            </div>
+        </div>
+
+        <!-- How To Play Screen -->
+        <div id="howto-screen" class="screen">
+            <div class="howto-card">
+                <h2>HOW TO PLAY</h2>
+                <div class="howto-content">
+                    <div class="howto-item">
+                        <span class="howto-icon">🧍</span>
+                        <p><strong>YOU</strong> — Navigate the maze using WASD or Arrow Keys</p>
+                    </div>
+                    <div class="howto-item">
+                        <span class="howto-icon">👓</span>
+                        <p><strong>CREEPY PETE</strong> — He hunts you through the maze. Don't let him catch you!</p>
+                    </div>
+                    <div class="howto-item">
+                        <span class="howto-icon">🟢</span>
+                        <p><strong>SAFE ZONE</strong> — Reach the green exit to escape and win!</p>
+                    </div>
+                    <div class="howto-item">
+                        <span class="howto-icon">⚡</span>
+                        <p><strong>SPEED BOOST</strong> — Yellow pickups temporarily make you faster</p>
+                    </div>
+                    <div class="howto-item">
+                        <span class="howto-icon">🔦</span>
+                        <p><strong>FLASHLIGHT</strong> — Blue pickups reveal Pete's location briefly</p>
+                    </div>
+                </div>
+                <button id="back-btn" class="btn-secondary">BACK</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div id="hud">
+                <div id="hud-left">
+                    <span id="level-display">Level: 1</span>
+                    <span id="score-display">Score: 0</span>
+                </div>
+                <div id="hud-center">
+                    <span id="status-msg"></span>
+                </div>
+                <div id="hud-right">
+                    <span id="timer-display">Time: 0s</span>
+                    <button id="pause-btn">⏸ PAUSE</button>
+                </div>
+            </div>
+            <div id="maze-wrapper">
+                <canvas id="maze-canvas"></canvas>
+            </div>
+            <div id="powerup-bar">
+                <span id="boost-indicator" class="powerup-indicator hidden">⚡ SPEED BOOST ACTIVE</span>
+                <span id="flash-indicator" class="powerup-indicator hidden">🔦 FLASHLIGHT ACTIVE</span>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen overlay">
+            <div class="pause-card">
+                <h2>⏸ PAUSED</h2>
+                <button id="resume-btn" class="btn-primary">RESUME</button>
+                <button id="restart-btn" class="btn-secondary">RESTART</button>
+                <button id="menu-btn" class="btn-secondary">MAIN MENU</button>
+            </div>
+        </div>
+
+        <!-- Win Screen -->
+        <div id="win-screen" class="screen">
+            <div class="result-card win">
+                <h2>🎉 YOU ESCAPED!</h2>
+                <p class="result-subtitle">You outran Creepy Pete!</p>
+                <div id="win-stats">
+                    <div class="stat"><span class="stat-label">Time</span><span id="win-time" class="stat-value">0s</span></div>
+                    <div class="stat"><span class="stat-label">Score</span><span id="win-score" class="stat-value">0</span></div>
+                    <div class="stat"><span class="stat-label">Level</span><span id="win-level" class="stat-value">1</span></div>
+                </div>
+                <button id="next-level-btn" class="btn-primary">NEXT LEVEL</button>
+                <button id="win-menu-btn" class="btn-secondary">MAIN MENU</button>
+            </div>
+        </div>
+
+        <!-- Lose Screen -->
+        <div id="lose-screen" class="screen">
+            <div class="result-card lose">
+                <h2>😱 CAUGHT!</h2>
+                <p class="result-subtitle">Creepy Pete got you...</p>
+                <div class="pete-caught">
+                    <div class="pete-character medium">
+                        <div class="pete-head">
+                            <div class="pete-hair"></div>
+                            <div class="pete-face">
+                                <div class="pete-glasses">
+                                    <div class="lens left"></div>
+                                    <div class="bridge"></div>
+                                    <div class="lens right"></div>
+                                </div>
+                                <div class="pete-mouth creepy wide"></div>
+                            </div>
+                        </div>
+                        <div class="pete-body">
+                            <div class="pete-backpack"></div>
+                            <div class="pete-arm left raised"></div>
+                            <div class="pete-arm right raised"></div>
+                            <div class="pete-legs">
+                                <div class="pete-leg left"></div>
+                                <div class="pete-leg right"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="lose-stats">
+                    <div class="stat"><span class="stat-label">Time Survived</span><span id="lose-time" class="stat-value">0s</span></div>
+                    <div class="stat"><span class="stat-label">Score</span><span id="lose-score" class="stat-value">0</span></div>
+                </div>
+                <button id="retry-btn" class="btn-primary">TRY AGAIN</button>
+                <button id="lose-menu-btn" class="btn-secondary">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
